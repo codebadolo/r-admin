@@ -1,123 +1,103 @@
-import { ConfigProvider } from 'antd';
-import frFR from 'antd/lib/locale/fr_FR';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { App as AntApp, ConfigProvider, Result } from 'antd';
+import frFR from 'antd/locale/fr_FR';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
+import { RUBRIQUES } from './auth/droits';
+import RouteProtegee from './auth/RouteProtegee';
+import LayoutPrincipal from './layout/LayoutPrincipal';
+import { feuilles } from './layout/menu';
+import JournalAudit from './pages/audit/JournalAudit';
+import Categories from './pages/catalogue/Categories';
+import ListeProduits from './pages/catalogue/ListeProduits';
+import Marques from './pages/catalogue/Marques';
+import Recherche from './pages/catalogue/Recherche';
+import TypesProduits from './pages/catalogue/TypesProduits';
+import ListeCommandes from './pages/commandes/ListeCommandes';
+import Connexion from './pages/Connexion';
+import Devis from './pages/devis/Devis';
+import EnConstruction from './pages/EnConstruction';
+import Commissions from './pages/finances/Commissions';
+import Factures from './pages/finances/Factures';
+import Remboursements from './pages/finances/Remboursements';
+import Reversements from './pages/finances/Reversements';
+import Logistique from './pages/logistique/Logistique';
+import Marketing from './pages/marketing/Marketing';
+import ModerationAvis from './pages/moderation/ModerationAvis';
+import ModerationFiches from './pages/moderation/ModerationFiches';
+import ModerationOffres from './pages/moderation/ModerationOffres';
+import ListePaiements from './pages/paiements/ListePaiements';
+import Parametres from './pages/parametres/Parametres';
+import Rapports from './pages/rapports/Rapports';
+import ListeReclamations from './pages/reclamations/ListeReclamations';
+import Tickets from './pages/service-client/Tickets';
+import TableauDeBord from './pages/tableau-de-bord/TableauDeBord';
+import { Acheteurs, Entreprises, Personnel } from './pages/utilisateurs/Comptes';
+import Roles from './pages/utilisateurs/Roles';
+import ListeVendeurs from './pages/vendeurs/ListeVendeurs';
 
-import PrivateRoute from './components/common/PrivateRoute';
-import { AuthProvider } from './contexts/AuthContext';
-import MainLayout from './layouts/MainLayout';
+const THEME = { token: { colorPrimary: '#1677ff', borderRadius: 6 } };
 
+/** Écrans : chemin → [composant, rubrique de la matrice des droits]. */
+const ECRANS = {
+  '/': [TableauDeBord, 'tableauDeBord'],
+  '/vendeurs': [ListeVendeurs, 'vendeurs'],
+  '/catalogue/produits': [ListeProduits, 'catalogue'],
+  '/catalogue/categories': [Categories, 'catalogue'],
+  '/catalogue/marques': [Marques, 'catalogue'],
+  '/catalogue/types-produits': [TypesProduits, 'catalogue'],
+  '/catalogue/recherche': [Recherche, 'catalogue'],
+  '/moderation/fiches': [ModerationFiches, 'moderation'],
+  '/moderation/offres': [ModerationOffres, 'moderation'],
+  '/moderation/avis': [ModerationAvis, 'moderation'],
+  '/commandes': [ListeCommandes, 'commandes'],
+  '/logistique': [Logistique, 'logistique'],
+  '/reclamations': [ListeReclamations, 'serviceClient'],
+  '/service-client/tickets': [Tickets, 'serviceClient'],
+  '/paiements': [ListePaiements, 'paiements'],
+  '/finances/remboursements': [Remboursements, 'paiements'],
+  '/finances/reversements': [Reversements, 'reversements'],
+  '/finances/commissions': [Commissions, 'reversements'],
+  '/factures': [Factures, 'factures'],
+  '/marketing': [Marketing, 'marketing'],
+  '/devis': [Devis, 'devis'],
+  '/utilisateurs/acheteurs': [Acheteurs, 'utilisateurs'],
+  '/utilisateurs/entreprises': [Entreprises, 'utilisateurs'],
+  '/utilisateurs/personnel': [Personnel, 'utilisateurs'],
+  '/utilisateurs/roles': [Roles, 'utilisateurs'],
+  '/journal-audit': [JournalAudit, 'journalAudit'],
+  '/rapports': [Rapports, 'rapports'],
+  '/parametres': [Parametres, 'parametres'],
+};
 
+// Toute entrée de menu sans écran affiche « en construction » (garde-fou si le menu évolue).
+const A_VENIR = feuilles()
+  .map((f) => ({ ...f, chemin: f.cle.split('?')[0] }))
+  .filter((f, i, toutes) => !ECRANS[f.chemin] && toutes.findIndex((g) => g.chemin === f.chemin) === i);
 
+const protege = (rubrique, element) => <RouteProtegee rubrique={rubrique}>{element}</RouteProtegee>;
 
-
-import AjouterProduit from './pages/products/AjouterProduit';
-import DashboardPage from './pages/layout/DashboardPage'; // si DashboardPage dans folder layout
-import LoginPage from './pages/auth/LoginPage';
-import ProductEditPage from './pages/products/ProductEditPage';
-import UserDetail from './pages/users/UserDetail';
-import UserUpdate from './pages/users/UserUpdate';
-import UserAdd from "./pages/users/UserAdd";
-import AttributesPage from './pages/attributes/AttributesPage';
-import BrandsPage from './pages/brands/BrandsPage';
-import CataloguePage from './pages/products/CataloguePage';
-import CategoriesPage from './pages/categories/CategoriesPage';
-import MediaPage from './pages/products/ProduitMedia';   // si MediaPage déplacé sous products
-
-import ProfilePage from './pages/users/ProfilePage'; // ou autre dossier si déplacé
-import ProfileEditPage from './pages/users/ProfileEditPage';
-import ChangePasswordPage from './pages/users/ChangePasswordPage'
-import StockPage from './pages/stock/StockPage'; // déplacer selon où tu as mis StockPage
-import VariantsPage from './pages/products/VariantsPage';
-
-import KeysPage from './pages/products/KeysPage'; // si tu as ce dossier
-import SectionsPage from './pages/attributes/SectionsPage';
-
-import PermissionsPage from './pages/marketing/PermissionsPage'; // exemple
-import RolesPage from './pages/roles/RolesPage';
-import UsersPage from './pages/users/UsersPage';
-
-import DeliveryPage from './pages/orders/DeliveryPage';
-import OrdersPage from './pages/orders/OrdersPage';
-import PaymentsPage from './pages/stock/PaymentsPage';
-import AddressesPage from './pages/addresses/AddressesPage';
-
-import ProductDetailPage from './pages/products/ProductDetailPage';
-import ReportsPage from './pages/marketing/ReportsPage';
-import SettingsPage from './pages/marketing/SettingsPage';
-import PromotionsPage from './pages/marketing/PromotionsPage';
-import QuotesPage from './pages/devis/QuotesPage';
-import AvisPage from './pages/avis/AvisPage';
-
-// Import des autres pages protégées
-
-
-function App() {
+export default function App() {
   return (
-    <ConfigProvider locale={frFR}>
-      <AuthProvider>
-        <Router>
-          <Routes>
-            {/* Route publique pour la page de connexion */}
-            <Route path="/login" element={<LoginPage />} />
-
-            {/* Routes privées protégées */}
-            <Route
-              path="/*"
-              element={
-                <PrivateRoute>
-                  <MainLayout>
-                    <Routes>
-                      <Route path="/" element={<DashboardPage />} />
-
-                      {/* Produits */}
-                      <Route path="/products/catalogue" element={<CataloguePage />} />
-                      <Route path="/products/:id" element={<ProductDetailPage />} />
-
-                      <Route path="/products/brands" element={<BrandsPage />} />
-                      <Route path="/products/categories" element={<CategoriesPage />} />
-
-                      <Route path="/products/attributes" element={<AttributesPage />} />
-                      <Route path="/products/inventories" element={<VariantsPage />} />
-                      <Route path="/products/inventories" element={<VariantsPage />} />
-                     <Route path="/products/media" element={<MediaPage />} />
-                <Route path="/products/stock" element={<StockPage />} />
-                      <Route path="/products/create" element={<AjouterProduit />} />
-                      <Route path="/products/edit/:id" element={<ProductEditPage />} />
-                      {/* Spécifications */}
-                      <Route path="/specifications/sections" element={<SectionsPage />} />
-                      <Route path="/specifications/keys" element={<KeysPage />} />
-
-                      {/* Utilisateurs & rôles */}
-                      <Route path="/users" element={<UsersPage />} />
-                      <Route path="/users/:id" element={<UserDetail />} />
-                       <Route path="/users/edit/:id" element={<UserUpdate />} />
-                        <Route path="/users/create" element={<UserAdd />} />
-                      <Route path="/roles" element={<RolesPage />} />
-                      <Route path="/permissions" element={<PermissionsPage />} />
-    <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/profile/edit" element={<ProfileEditPage />} />
-           <Route path="/profile/change-password" element={<ChangePasswordPage />} />
-           <Route path="/addresses" element={<AddressesPage />} />
-
-                      {/* Autres modules */}
-                      <Route path="/orders" element={<OrdersPage />} />
-                      <Route path="/payments" element={<PaymentsPage />} />
-                      <Route path="/delivery" element={<DeliveryPage />} />
-                      <Route path="/reports" element={<ReportsPage />} />
-                      <Route path="/settings" element={<SettingsPage />} />
-                      <Route path="/promotions" element={<PromotionsPage />} />
-                      <Route path="/devis" element={<QuotesPage />} />
-                      <Route path="/avis" element={<AvisPage />} />
-                    </Routes>
-                  </MainLayout>
-                </PrivateRoute>
-              }
-            />
-          </Routes>
-        </Router>
-      </AuthProvider>
+    <ConfigProvider locale={frFR} theme={THEME}>
+      <AntApp>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/connexion" element={<Connexion />} />
+              <Route element={<RouteProtegee><LayoutPrincipal /></RouteProtegee>}>
+                {Object.entries(ECRANS).map(([chemin, [Composant, rubrique]]) => (
+                  <Route key={chemin} path={chemin} element={protege(rubrique, <Composant />)} />
+                ))}
+                {A_VENIR.map((f) => (
+                  <Route key={f.chemin} path={f.chemin}
+                         element={protege(f.rubrique, <EnConstruction titre={f.libelle} code={RUBRIQUES[f.rubrique]?.code} />)} />
+                ))}
+                <Route path="*" element={<Result status="404" title="Page introuvable" />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </AntApp>
     </ConfigProvider>
   );
 }
-
-export default App;

@@ -1,0 +1,23 @@
+name: CI back-office
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  construction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # CI=true : les avertissements ESLint deviennent des erreurs
+      - run: npm run build
+        env:
+          CI: "true"
+          REACT_APP_API_URL: https://api.exemple.invalid/api
+      - name: Image de production
+        run: docker build --build-arg REACT_APP_API_URL=https://api.exemple.invalid/api -t rohstore/admin:ci .

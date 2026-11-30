@@ -1,71 +1,66 @@
-# Getting Started with Create React App
+# RohStore — back-office opérateur (r-admin)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Back-office React (antd 5) de la marketplace RohStore, conforme au **CDC v0.3, §5** et à la matrice des droits (annexe A).
+Il consomme l'API `r-backend` (espace `/api/admin/`). Ancienne version : branche `main` du dépôt et dossier
+`../r-admin_sauvegarde_2026-11-22/`.
 
-## Available Scripts
+## Lancer
 
-In the project directory, you can run:
+```bash
+npm install
+npm start            # http://localhost:3100 — API attendue sur REACT_APP_API_URL (.env, défaut http://127.0.0.1:8004/api)
+npm test             # tests (matrice des droits)
+```
 
-### `npm start`
+Côté backend : `python manage.py runserver 8004` puis `python manage.py seed_demo` (comptes `admin@rohstore.bf`,
+`comptable@rohstore.bf`, `service_client@rohstore.bf`… — mot de passe affiché par la commande).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Organisation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Dossier | Rôle |
+|---|---|
+| `src/api/` | client axios (jeton, 401 → déconnexion), endpoints |
+| `src/auth/` | session personnel, `droits.js` = rubriques × rôles (annexe A), garde de route |
+| `src/layout/` | menu filtré par rôle (ordre du CDC §5), cloche de notifications |
+| `src/components/ListeBackOffice.js` | liste standard §5 : recherche, filtres, tri, colonnes, sélection multiple, export tableur, filtres favoris |
+| `src/pages/` | écrans par rubrique |
 
-### `npm test`
+## Données de démonstration
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+python manage.py seed_demo       # catalogue, vendeurs, comptes du personnel
+python manage.py seed_activite   # ~45 jours d’activité (180 commandes, réclamations, tickets, avis, devis) + fiches détaillées
+python manage.py enrichir_catalogue  # seul : fiches au format distributeur (caractéristiques groupées, titres, points forts)
+```
+Comptes (mot de passe « Demo2026rohstore ») : `admin@`, `comptable@`, `service_client@`, `catalogue@`, `commercial@`,
+`gestionnaire_vendeurs@`, `moderateur@`, `logistique@`, `marketing@`, `lecture@rohstore.bf`.
 
-### `npm run build`
+## Tests
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm test                                            # matrice des droits
+RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écrans contre l'API réelle
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Avancement (CDC §5)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Rubrique | Écran | Actions |
+|---|---|---|
+| ADM-TB | Tableau de bord | indicateurs J-1/S-1/M-1, file d'actions par rôle, graphiques, alertes |
+| ADM-VEN | Vendeurs, candidatures | fiche (profil, candidature, documents, comptes, équipe, compte financier) ; prise en charge, décision, statut, avertissement, validation documents/comptes |
+| ADM-REF | Fiches, catégories, marques, types/caractéristiques, recherche | création de fiche avec caractéristiques, édition, arborescence, synonymes, redirections, termes interdits |
+| ADM-MOD | Fiches, offres, avis | valider / refuser / masquer avec motif |
+| ADM-CDE | Commandes | fiche détaillée ; annulation, prolongation, remboursement, changement de statut (cycle 6.1) |
+| ADM-LOG | Logistique | modes par défaut, villes, quartiers, transporteurs, points relais |
+| ADM-SAV | Réclamations, tickets | médiation (messages, notes internes), décision motivée ; prise en charge, statut, priorité |
+| ADM-FIN | Paiements, remboursements, reversements, commissions | saisie hors ligne (double contrôle), cycles calculer/valider/exécuter, taux et dérogations |
+| ADM-FAC | Factures | registre et détail (lecture seule) |
+| ADM-MKT | Promotions, codes promo | création, validation, activation |
+| ADM-DEV | Devis équipe commerciale | chiffrage des lignes, conditions, envoi |
+| ADM-USR | Acheteurs, entreprises, personnel, rôles, journal d'audit | désactivation, code de réinitialisation, rôles, conditions entreprise |
+| ADM-RAP | Rapports | 9 rapports, période + comparaison, regroupements, graphique, tableau, Excel, impression PDF |
+| ADM-PAR | Paramètres | délais/seuils/montants, motifs, référentiels fiscaux, documents légaux |
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-#Amanginin
+**Non couvert** (absent du backend) : double authentification (ADM-USR-05), bannières / page d'accueil / newsletter (ADM-MKT),
+rôles personnalisés, rapprochement bancaire automatique, certification FEC, envoi programmé des rapports, fusion de comptes,
+demandes RGPD (ADM-USR-07), alertes de fraude.
