@@ -48,6 +48,7 @@ export const CHEMINS = {
   termesInterdits: '/admin/termes-interdits/',
   recherchesSansResultat: '/admin/recherches-sans-resultat/',
   moderation: '/admin/moderation/',
+  messagesSignales: '/admin/messages-signales/',
   modesLivraison: '/admin/modes-livraison-defaut/',
   transporteurs: '/livraison/transporteurs/',
   pointsRelais: '/livraison/points-relais/',

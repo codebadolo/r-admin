@@ -29,7 +29,8 @@ export const NAVIGATION = [
     cle: 'moderation', libelle: 'Modération', icone: SafetyCertificateOutlined, rubrique: 'moderation', enfants: [
       { cle: '/moderation/fiches', libelle: 'Fiches à modérer' },
       { cle: '/moderation/offres', libelle: 'Offres à modérer' },
-      { cle: '/moderation/avis', libelle: 'Avis et questions' },
+      { cle: '/moderation/avis', libelle: 'Avis' },
+      { cle: '/moderation/questions', libelle: 'Questions et messages' },
     ],
   },
   { cle: '/commandes', libelle: 'Commandes', icone: ShoppingCartOutlined, rubrique: 'commandes' },

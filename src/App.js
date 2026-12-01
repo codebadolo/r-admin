@@ -23,6 +23,7 @@ import Reversements from './pages/finances/Reversements';
 import Logistique from './pages/logistique/Logistique';
 import Marketing from './pages/marketing/Marketing';
 import ModerationAvis from './pages/moderation/ModerationAvis';
+import ModerationQuestionsMessages from './pages/moderation/ModerationQuestionsMessages';
 import ModerationFiches from './pages/moderation/ModerationFiches';
 import ModerationOffres from './pages/moderation/ModerationOffres';
 import ListePaiements from './pages/paiements/ListePaiements';
@@ -49,6 +50,7 @@ const ECRANS = {
   '/moderation/fiches': [ModerationFiches, 'moderation'],
   '/moderation/offres': [ModerationOffres, 'moderation'],
   '/moderation/avis': [ModerationAvis, 'moderation'],
+  '/moderation/questions': [ModerationQuestionsMessages, 'moderation'],
   '/commandes': [ListeCommandes, 'commandes'],
   '/logistique': [Logistique, 'logistique'],
   '/reclamations': [ListeReclamations, 'serviceClient'],
