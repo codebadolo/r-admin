@@ -57,7 +57,7 @@ export default function Connexion() {
           <Form layout="vertical" onFinish={({ code }) => essayer(verification.identifiant, verification.motDePasse, code.trim())} requiredMark={false}>
             <Alert type="info" showIcon style={{ marginBottom: 16 }}
               message={`Code de vérification envoyé par ${verification.canal === 'email' ? 'e-mail' : 'SMS'} à ${verification.destination}.`}
-              description={verification.codeDev ? `Serveur de développement : ${verification.codeDev}` : undefined} />
+              description={verification.codeDev ? `Code de test (aucun e-mail envoyé) : ${verification.codeDev}` : undefined} />
             <Form.Item name="code" label="Code de vérification" rules={[{ required: true, message: 'Saisissez le code reçu.' }]}>
               <Input prefix={<SafetyOutlined />} inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus />
             </Form.Item>
