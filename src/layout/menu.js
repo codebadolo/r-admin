@@ -60,6 +60,7 @@ export const NAVIGATION = [
       { cle: '/utilisateurs/entreprises', libelle: 'Comptes entreprise' },
       { cle: '/utilisateurs/personnel', libelle: 'Personnel RohStore' },
       { cle: '/utilisateurs/roles', libelle: 'Rôles et permissions' },
+      { cle: '/utilisateurs/donnees-personnelles', libelle: 'Données personnelles', rubrique: 'donneesPersonnelles' },
       { cle: '/journal-audit', libelle: "Journal d'audit", rubrique: 'journalAudit' },
     ],
   },

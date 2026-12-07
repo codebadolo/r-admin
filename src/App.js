@@ -33,6 +33,7 @@ import ListeReclamations from './pages/reclamations/ListeReclamations';
 import Tickets from './pages/service-client/Tickets';
 import TableauDeBord from './pages/tableau-de-bord/TableauDeBord';
 import { Acheteurs, Entreprises, Personnel } from './pages/utilisateurs/Comptes';
+import DonneesPersonnelles from './pages/utilisateurs/DonneesPersonnelles';
 import Roles from './pages/utilisateurs/Roles';
 import ListeVendeurs from './pages/vendeurs/ListeVendeurs';
 
@@ -66,6 +67,7 @@ const ECRANS = {
   '/utilisateurs/entreprises': [Entreprises, 'utilisateurs'],
   '/utilisateurs/personnel': [Personnel, 'utilisateurs'],
   '/utilisateurs/roles': [Roles, 'utilisateurs'],
+  '/utilisateurs/donnees-personnelles': [DonneesPersonnelles, 'donneesPersonnelles'],
   '/journal-audit': [JournalAudit, 'journalAudit'],
   '/rapports': [Rapports, 'rapports'],
   '/parametres': [Parametres, 'parametres'],

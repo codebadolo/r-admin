@@ -27,3 +27,9 @@ test("l'administrateur voit et modifie tout", () => {
   expect(peutVoir(a, 'journalAudit')).toBe(true);
   expect(peutModifier(a, 'parametres')).toBe(true);
 });
+
+test('données personnelles : le service client traite la file, le marketing ne la voit pas', () => {
+  expect(peutModifier(agent('service_client'), 'donneesPersonnelles')).toBe(true);
+  expect(peutVoir(agent('marketing'), 'donneesPersonnelles')).toBe(false);
+  expect(peutModifier(agent('lecture'), 'donneesPersonnelles')).toBe(false);
+});

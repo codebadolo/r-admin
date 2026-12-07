@@ -50,6 +50,7 @@ export const CHEMINS = {
   moderation: '/admin/moderation/',
   messagesSignales: '/admin/messages-signales/',
   newsletter: '/admin/newsletter/abonnes/',
+  demandesDonnees: '/admin/demandes-donnees/',
   modesLivraison: '/admin/modes-livraison-defaut/',
   transporteurs: '/livraison/transporteurs/',
   pointsRelais: '/livraison/points-relais/',

@@ -64,5 +64,4 @@ RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écra
 Connexion du personnel : mot de passe puis code à usage unique (double authentification, ADM-USR-05).
 
 **Non couvert** : bannières, blocs de page d'accueil et pages de contenu (ADM-MKT) ; rôles personnalisés ; rapprochement
-bancaire automatique ; certification FEC ; envoi programmé des rapports ; fusion de comptes ; demandes RGPD
-(ADM-USR-07) ; alertes de fraude.
+bancaire automatique ; certification FEC ; envoi programmé des rapports ; fusion de comptes ; alertes de fraude.

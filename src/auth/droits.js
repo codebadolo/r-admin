@@ -38,6 +38,8 @@ export const RUBRIQUES = {
   rapports: { code: 'ADM-RAP', ecriture: [], lecture: ['comptable', 'marketing', 'gestionnaire_vendeurs', 'catalogue', 'service_client'] },
   parametres: { code: 'ADM-PAR', ecriture: [], lecture: ['comptable'] },
   journalAudit: { code: 'ADM-USR-06', ecriture: [], lecture: [] },
+  // Export des données et anonymisation : administrateur seulement (contrôlé aussi par l'API)
+  donneesPersonnelles: { code: 'ADM-USR-07', ecriture: ['service_client'], lecture: [] },
 };
 
 export function rolesDe(utilisateur) {
