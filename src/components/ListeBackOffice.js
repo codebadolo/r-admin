@@ -44,7 +44,7 @@ function ecrireStockage(cle, valeur) {
 export default function ListeBackOffice({
   identifiant, chemin, colonnes, filtres = [], filtresInitiaux = {}, rechercheIndice = 'Rechercher…',
   rowKey = 'id', actionsGroupees = [], onClicLigne, parametresFixes = AUCUN, titreExport, version = 0, extra,
-  expandable,
+  expandable, exportable = true,
 }) {
   const { message } = App.useApp();
   const { utilisateur } = useAuth();
@@ -221,7 +221,7 @@ export default function ListeBackOffice({
         <Popover trigger="click" placement="bottomRight" title="Colonnes affichées" content={menuColonnes}>
           <Button icon={<SettingOutlined />}>Colonnes</Button>
         </Popover>
-        <Dropdown menu={{
+        {exportable && <Dropdown menu={{
           items: [
             { key: 'page', label: selection.length ? `Lignes sélectionnées (${selection.length})` : 'Page affichée' },
             { key: 'tout', label: `Tous les résultats filtrés (max ${MAX_EXPORT})` },
@@ -229,7 +229,7 @@ export default function ListeBackOffice({
           onClick: ({ key }) => exporter(key === 'tout'),
         }}>
           <Button icon={<DownloadOutlined />}>Exporter</Button>
-        </Dropdown>
+        </Dropdown>}
         <Button icon={<ReloadOutlined />} onClick={charger} aria-label="Actualiser" />
       </div>
 

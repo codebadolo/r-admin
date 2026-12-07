@@ -7,6 +7,7 @@ import TableEditable from '../../components/TableEditable';
 import useAction from '../../hooks/useAction';
 import useOptions, { libelleOption } from '../../hooks/useOptions';
 import { dateHeure, fcfa } from '../../utils/format';
+import Newsletter from './Newsletter';
 import { optionsDe, TYPES_REMISE } from '../../utils/libelles';
 
 const FINANCEURS = [{ value: 'operateur', label: 'RohStore' }, { value: 'vendeur', label: 'Vendeur' }, { value: 'partage', label: 'Partagé' }];
@@ -14,7 +15,7 @@ const remise = (l) => (l.type_remise === 'pourcentage' ? `${parseFloat(l.valeur)
 const periode = (l) => `${dateHeure(l.debut)} → ${dateHeure(l.fin)}`;
 const enCours = (l) => l.active && new Date(l.debut) <= new Date() && new Date(l.fin) >= new Date();
 
-/** ADM-MKT : promotions (validation des promotions vendeurs), codes promo. Bannières et pages de contenu : à venir. */
+/** ADM-MKT : promotions (validation des promotions vendeurs), codes promo. newsletter. Bannières et pages de contenu : à venir. */
 export default function Marketing() {
   const { utilisateur } = useAuth();
   const ecriture = peutModifier(utilisateur, 'marketing');
@@ -31,7 +32,7 @@ export default function Marketing() {
     <Card>
       <EntetePage titre="Marketing et contenus" code="ADM-MKT" sousTitre="Opérations commerciales de la marketplace" />
       <Alert type="info" showIcon style={{ marginBottom: 12 }}
-             message="Bannières, blocs de page d'accueil, pages de contenu et newsletter ne sont pas encore modélisés côté backend." />
+             message="Bannières, blocs de page d'accueil et pages de contenu ne sont pas encore modélisés côté backend." />
       <Tabs items={[
         { key: 'promotions', label: 'Promotions', children: (
           <TableEditable identifiant="promotions" chemin={CHEMINS.promotions} ecriture={ecriture} titre="promotion"
@@ -82,6 +83,7 @@ export default function Marketing() {
                            { nom: 'premier_achat', libelle: 'Réservé au premier achat', type: 'booleen' }, { nom: 'cumulable', libelle: 'Cumulable avec les promotions', type: 'booleen' },
                            { nom: 'financeur', libelle: 'Financé par', type: 'select', options: FINANCEURS }, { nom: 'active', libelle: 'Actif', type: 'booleen' },
                          ]} />) },
+        { key: 'newsletter', label: 'Newsletter', children: <Newsletter ecriture={ecriture} /> },
       ]} />
     </Card>
   );

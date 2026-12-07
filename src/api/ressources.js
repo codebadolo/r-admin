@@ -49,6 +49,7 @@ export const CHEMINS = {
   recherchesSansResultat: '/admin/recherches-sans-resultat/',
   moderation: '/admin/moderation/',
   messagesSignales: '/admin/messages-signales/',
+  newsletter: '/admin/newsletter/abonnes/',
   modesLivraison: '/admin/modes-livraison-defaut/',
   transporteurs: '/livraison/transporteurs/',
   pointsRelais: '/livraison/points-relais/',
@@ -92,5 +93,16 @@ export const rapports = {
   liste: () => client.get('/admin/rapports/').then((r) => r.data),
   produire: (code, params) => client.get(`/admin/rapports/${code}/`, { params }).then((r) => r.data),
 };
+
+/** Téléchargement d'un fichier produit par l'API (CSV…), avec le jeton de la session. */
+export async function telecharger(chemin, params, nomFichier) {
+  const r = await client.get(chemin, { params, responseType: 'blob' });
+  const url = URL.createObjectURL(r.data);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nomFichier;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export const compteVendeur = (id) => client.get(`/admin/comptes-vendeurs/${id}/`).then((r) => r.data);
