@@ -55,7 +55,7 @@ RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écra
 | ADM-SAV | Réclamations, tickets | médiation (messages, notes internes), décision motivée ; prise en charge, statut, priorité |
 | ADM-FIN | Paiements, remboursements, reversements, commissions | saisie hors ligne (double contrôle), cycles calculer/valider/exécuter, taux et dérogations |
 | ADM-FAC | Factures | registre et détail (lecture seule) |
-| ADM-MKT | Promotions, codes promo | création, validation, activation |
+| ADM-MKT | Promotions, codes promo, newsletter | création, validation, activation |
 | ADM-DEV | Devis équipe commerciale | chiffrage des lignes, conditions, envoi |
 | ADM-USR | Acheteurs, entreprises, personnel, rôles, journal d'audit | désactivation, code de réinitialisation, rôles, conditions entreprise |
 | ADM-RAP | Rapports | 9 rapports, période + comparaison, regroupements, graphique, tableau, Excel, impression PDF |
@@ -63,7 +63,6 @@ RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écra
 
 Connexion du personnel : mot de passe puis code à usage unique (double authentification, ADM-USR-05).
 
-**Non couvert** : bannières, blocs de page d'accueil et pages de contenu (ADM-MKT) ; écran de la newsletter (les
-inscriptions sont enregistrées côté backend mais pas encore consultables ici) ; rôles personnalisés ; rapprochement
+**Non couvert** : bannières, blocs de page d'accueil et pages de contenu (ADM-MKT) ; rôles personnalisés ; rapprochement
 bancaire automatique ; certification FEC ; envoi programmé des rapports ; fusion de comptes ; demandes RGPD
 (ADM-USR-07) ; alertes de fraude.
