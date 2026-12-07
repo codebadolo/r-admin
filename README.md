@@ -49,7 +49,7 @@ RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écra
 | ADM-TB | Tableau de bord | indicateurs J-1/S-1/M-1, file d'actions par rôle, graphiques, alertes |
 | ADM-VEN | Vendeurs, candidatures | fiche (profil, candidature, documents, comptes, équipe, compte financier) ; prise en charge, décision, statut, avertissement, validation documents/comptes |
 | ADM-REF | Fiches, catégories, marques, types/caractéristiques, recherche | création de fiche avec caractéristiques, édition, arborescence, synonymes, redirections, termes interdits |
-| ADM-MOD | Fiches, offres, avis | valider / refuser / masquer avec motif |
+| ADM-MOD | Fiches, offres, avis, questions, messages signalés | valider / refuser / masquer avec motif |
 | ADM-CDE | Commandes | fiche détaillée ; annulation, prolongation, remboursement, changement de statut (cycle 6.1) |
 | ADM-LOG | Logistique | modes par défaut, villes, quartiers, transporteurs, points relais |
 | ADM-SAV | Réclamations, tickets | médiation (messages, notes internes), décision motivée ; prise en charge, statut, priorité |
@@ -61,6 +61,9 @@ RS_JETON=<jeton admin> npx react-scripts test ecrans.fumee   # rend les 35 écra
 | ADM-RAP | Rapports | 9 rapports, période + comparaison, regroupements, graphique, tableau, Excel, impression PDF |
 | ADM-PAR | Paramètres | délais/seuils/montants, motifs, référentiels fiscaux, documents légaux |
 
-**Non couvert** (absent du backend) : double authentification (ADM-USR-05), bannières / page d'accueil / newsletter (ADM-MKT),
-rôles personnalisés, rapprochement bancaire automatique, certification FEC, envoi programmé des rapports, fusion de comptes,
-demandes RGPD (ADM-USR-07), alertes de fraude.
+Connexion du personnel : mot de passe puis code à usage unique (double authentification, ADM-USR-05).
+
+**Non couvert** : bannières, blocs de page d'accueil et pages de contenu (ADM-MKT) ; écran de la newsletter (les
+inscriptions sont enregistrées côté backend mais pas encore consultables ici) ; rôles personnalisés ; rapprochement
+bancaire automatique ; certification FEC ; envoi programmé des rapports ; fusion de comptes ; demandes RGPD
+(ADM-USR-07) ; alertes de fraude.
